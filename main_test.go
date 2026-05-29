@@ -54,7 +54,7 @@ func TestCafeNegative(t *testing.T) {
 func TestCafeCount(t *testing.T) {
 	handler := http.HandlerFunc(mainHandle)
 
-	var city string
+	city := "moscow"
 
 	requests := []struct {
 		count int
@@ -63,10 +63,10 @@ func TestCafeCount(t *testing.T) {
 		{0, 0},
 		{1, 1},
 		{2, 2},
-		{len(cafeList[city]), min(len(cafeList[city]), 100)},
+		{len(cafeList[city]), 100},
 	}
 	for _, v := range requests {
-		city := "moscow"
+
 		reqURL := "/cafe?count=" + strconv.Itoa(v.count) + "&city=" + city
 		response := httptest.NewRecorder()
 		req := httptest.NewRequest("GET", reqURL, nil)
@@ -120,9 +120,6 @@ func TestCafeSearch(t *testing.T) {
 		}
 
 		slicedOutput := strings.Split(strings.TrimSpace(response.Body.String()), ",")
-		//if len(slicedOutput) == v.wantCount { //???
-		//	count = v.wantCount
-		//fmt.Println(slicedOutput)
 		for _, slice := range slicedOutput {
 			slice = strings.ToUpper(slice)
 			//	fmt.Println(slice)
